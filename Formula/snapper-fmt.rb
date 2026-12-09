@@ -1,25 +1,25 @@
 class SnapperFmt < Formula
-  desc "Semantic line break formatter for Org, LaTeX, Markdown, RST, and plaintext"
+  desc "Semantic line break formatter for Org, LaTeX, Markdown, RST, Typst, AsciiDoc, and plaintext"
   homepage "https://snapper.turtletech.us"
-  version "0.11.10"
+  version "0.12.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.11.10/snapper-fmt-aarch64-apple-darwin.tar.xz"
-      sha256 "b4747e9039ab9f950390f18f0411354642658758203faa37faafb9ac76fd68b7"
+      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.12.0/snapper-fmt-aarch64-apple-darwin.tar.xz"
+      sha256 "f63b9463dede60fd8b540cb8a87eb2c62548d2fa5d95777647f0484317915d6e"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.11.10/snapper-fmt-x86_64-apple-darwin.tar.xz"
-      sha256 "871270e104c7a7b579066eb4a2c2155601a3a761ee1ca13c5188b9892b12b5f7"
+      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.12.0/snapper-fmt-x86_64-apple-darwin.tar.xz"
+      sha256 "221df9d43e9f7a98f616673cab8b7e8842cc4f4f33ff37f22acdb7815e60e39b"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.11.10/snapper-fmt-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "2751f3e7a978b434f78acf75596cb484920094697436c5518a21d84b3f20f0a0"
+      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.12.0/snapper-fmt-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "f615b28485474a28c97904d1fa3537a03ecccbc3321159c85d8f7e47bfb91f5e"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.11.10/snapper-fmt-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "492860c708a258c501e6c4ead17321713516c0f353f3458e4a9b0e438b22dfd9"
+      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.12.0/snapper-fmt-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "1474f2ab8993348ad4c3594bdf724b86a85f9359dcc0ddca1276cefbcb394e7b"
     end
   end
   license "MIT"
