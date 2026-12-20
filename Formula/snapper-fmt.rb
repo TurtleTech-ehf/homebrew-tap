@@ -1,25 +1,25 @@
 class SnapperFmt < Formula
   desc "Semantic line break formatter for Org, LaTeX, Markdown, RST, Typst, AsciiDoc, and plaintext"
   homepage "https://snapper.turtletech.us"
-  version "0.13.2"
+  version "0.13.3"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.2/snapper-fmt-aarch64-apple-darwin.tar.xz"
-      sha256 "7bac1ffe8434fd42c50c5838e233526814ad6f42f6ad0746003366f5fee34ffa"
+      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.3/snapper-fmt-aarch64-apple-darwin.tar.xz"
+      sha256 "d06abc4811bb5de46c051901e13a931aa56a18cd75e977c75a2c1fef79134bb5"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.2/snapper-fmt-x86_64-apple-darwin.tar.xz"
-      sha256 "bb1ea67d97ac991fbde913267801bd6351733e3bc82ea091e0de908b57b7298b"
+      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.3/snapper-fmt-x86_64-apple-darwin.tar.xz"
+      sha256 "7d49af8a93a47869ccb142496ca21d15711005a057515adfa73efa0645faaa71"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.2/snapper-fmt-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "76812d1692994e7d6b074f5a399f542acafd264d03aa9d76dd63f65e58d3114c"
+      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.3/snapper-fmt-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "e799c01bf1b48b2a6065a1c1850bf7adeac4fb7b27b79038d695f686669878d8"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.2/snapper-fmt-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "038a782882adf9fcb17f7e2589cc338e2658fce42ccbd3d045980792e2429099"
+      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.3/snapper-fmt-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "3ab85a969d59f7810689d8d83d479842635207d25635ef815fe634a9306c0f5a"
     end
   end
   license "MIT"
