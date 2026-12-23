@@ -5,23 +5,23 @@ class SnapperFmt < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.6/snapper-fmt-aarch64-apple-darwin.tar.xz"
-      sha256 "28af65094b9e2919e823da30449768539115d5439382b9efd679439cd27a07cb"
+      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.7/snapper-fmt-aarch64-apple-darwin.tar.xz"
+      sha256 "99613bcdae6fe651470f033f806e5ce0bf55fac05b6e420b7cca79f3027ad9f4"
     end
     on_intel do
-      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.6/snapper-fmt-x86_64-apple-darwin.tar.xz"
-      sha256 "2ea9364510bb114b16143f0dbb9ed12620ab5e4232860f0f4b694c3e2805d5dc"
+      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.7/snapper-fmt-x86_64-apple-darwin.tar.xz"
+      sha256 "dfe4add8c4af0bd29b5a25594c683758e5f1724caf2d179a8bb11984b06b8185"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.6/snapper-fmt-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "5d93f55a5c0ccf251d0dfcfb00fd6641316f1398f8690a6ccfbfcdd15cc4df58"
+      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.7/snapper-fmt-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "8e8525ece46259bba1c0de63f2d7ab1d968c71eb199c7f9b491d71a29429266d"
     end
     on_intel do
-      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.6/snapper-fmt-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "8aa562569eb172c1904a644d4e077e2f5a96542ae5440a82addff779cdd2e6db"
+      url "https://github.com/TurtleTech-ehf/snapper/releases/download/v0.13.7/snapper-fmt-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "179cedde3bc2f90f6ce0bbcda9481e4484d395e1834f6539d7547cf21a3dce57"
     end
   end
 
