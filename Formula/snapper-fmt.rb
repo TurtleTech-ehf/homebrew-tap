@@ -75,4 +75,11 @@ class SnapperFmt < Formula
     # sample files.
     pkgshare.install(*leftover_contents) unless leftover_contents.empty?
   end
+
+  test do
+    (testpath/"note.md").write "One sentence. Another one, as Dr. Smith said.\n"
+    assert_equal "One sentence.\nAnother one, as Dr. Smith said.\n", shell_output("#{bin}/snapper note.md")
+    shell_output("#{bin}/snapper --check note.md", 1)
+    assert_match version.to_s, shell_output("#{bin}/snapper-fmt --version")
+  end
 end
