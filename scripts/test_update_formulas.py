@@ -1,6 +1,8 @@
 import hashlib
+import io
 import re
 import subprocess
+import tarfile
 import tempfile
 import unittest
 import urllib.error
@@ -88,6 +90,24 @@ class UpdateTest(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError):
             update(self.path, releases("0.10.0", missing=PLATFORMS[1:]))
         self.assertEqual(self.path.read_text(), formula("0.9.0"))
+
+    def test_archive_without_a_program_of_the_formula_changes_nothing(self):
+        def packed(*names):
+            data = io.BytesIO()
+            with tarfile.open(fileobj=data, mode="w:xz") as archive:
+                for name in names:
+                    archive.addfile(tarfile.TarInfo(f"tool-1/{name}"))
+            return data.getvalue()
+
+        def fetch_of(data):
+            return lambda url: (f"{REPO}/releases/tag/v0.10.0", b"") if url.endswith("/latest") else (url, data)
+
+        text = formula("0.9.0").replace("  test do", '  bin.install "tool", "tool-docs"\n  test do')
+        self.commit(text)
+        with self.assertRaisesRegex(ValueError, "installs tool-docs, which is not in the archive"):
+            update(self.path, fetch_of(packed("tool", "README.md")))
+        self.assertEqual(self.path.read_text(), text)
+        self.assertEqual(update(self.path, fetch_of(packed("tool", "tool-docs"))), "0.10.0")
 
     def test_check_names_both_versions_when_the_formula_is_behind(self):
         self.commit(formula("0.9.0"))

@@ -34,4 +34,4 @@ project. To update the formulas, run this in a full clone, review the result wit
 python3 scripts/update_formulas.py
 ```
 
-The snapper release job replaces the formula with a generated one that has no test. The same command brings the test back.
+The release job of snapper runs the same script. The script stops when an archive lacks a program that the formula installs.

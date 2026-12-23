@@ -6,9 +6,11 @@ With --check it changes nothing, and fails if a formula is behind.
 
 import argparse
 import hashlib
+import io
 import re
 import subprocess
 import sys
+import tarfile
 import urllib.request
 from pathlib import Path
 
@@ -73,10 +75,27 @@ def recipe(path):
     raise ValueError(f"{path}: no revision of this formula has a test")
 
 
+def programs(text):
+    """Return the names that the formula installs into bin."""
+    return {name for line in re.findall(r"^\s*bin\.install (.+)$", text, re.M) for name in re.findall(r'"([^"]+)"', line)}
+
+
+def digest_of(url, wanted, fetch):
+    """Hash the archive. An archive that lacks a program of the formula is an error: brew could not install it."""
+    data = fetch(url)[1]
+    if wanted:
+        with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+            missing = wanted - {Path(name).name for name in archive.getnames()}
+        if missing:
+            raise ValueError(f"{url}: the formula installs {', '.join(sorted(missing))}, which is not in the archive")
+    return hashlib.sha256(data).hexdigest()
+
+
 def update(path, fetch=fetch):
     """Rewrite the formula if it is behind and return its new version, else None."""
     current = path.read_text()
     text = recipe(path)
+    wanted = programs(text)
     repo = archives(path, text)[0]["repo"]
     in_use = [match["version"] for match in ARCHIVE.finditer(current)]
     newest = max([*in_use, newest_release(repo, fetch)], key=order)
@@ -84,7 +103,7 @@ def update(path, fetch=fetch):
     def renew(match):
         file = match["file"].replace(match["version"], newest)
         url = f"{match['repo']}/releases/download/v{newest}/{file}"
-        digest = hashlib.sha256(fetch(url)[1]).hexdigest()
+        digest = digest_of(url, wanted, fetch)
         return f'url "{url}"{match["gap"]}sha256 "{digest}"'
 
     # Hash the archives even at an unchanged version: a release can be published again under its old tag.
