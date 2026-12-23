@@ -1,6 +1,8 @@
 name: Check formula versions
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
@@ -16,6 +18,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Test the update script
+        run: python3 -m unittest discover -s scripts
 
       - name: Compare each formula with the newest release
         run: python3 scripts/update_formulas.py --check
